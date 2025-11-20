@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Modern Business Landing Page - Indigo & Peach</title>
+
+    <!-- Google Font: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Bootstrap CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" xintegrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCm1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+
+    <!-- Bootstrap JS Bundle CDN (Required for Navbar Toggle/Collapse) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" xintegrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    // Custom Color Palette: Indigo and Orange accents
+                    colors: {
+                        'primary-indigo': '#5A3E9F', /* Deep Indigo/Violet for CTAs and highlights */
+                        'accent-orange': '#FF7F50', /* Energetic Orange-Peach for emphasis */
+                        'light-lavender': '#F5F4FF', /* Very light lavender/gray for background sections */
+                        'dark-gray-text': '#212529', /* Darker text for headings (near black) */
+                        'medium-gray-text': '#6C757D', /* Medium gray for subheadlines/paragraphs */
+                    },
+                    fontFamily: {
+                        'sans': ['Poppins', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        // Shadows based on the new primary color
+                        'smooth': '0 10px 30px rgba(90, 62, 159, 0.15), 0 4px 6px rgba(0, 0, 0, 0.05)',
+                        'smooth-lg': '0 20px 40px rgba(90, 62, 159, 0.25), 0 8px 12px rgba(0, 0, 0, 0.08)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Enable smooth scrolling when clicking on anchor links (like in the navbar) */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* General Body and Font Setup */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #ffffff;
+        }
+        
+        /* Custom styles for Bootstrap elements to align with Tailwind/custom theme */
+        .btn:focus, .form-control:focus {
+            box-shadow: 0 0 0 0.25rem rgba(90, 62, 159, 0.25) !important;
+            border-color: #5A3E9F !important;
+        }
+        .navbar-brand .logo-icon {
+            color: #5A3E9F;
+        }
+        
+        /* Mobile adjustment for padding */
+        .section-padding {
+            padding-top: 5rem;
+            padding-bottom: 5rem;
+        }
+        @media (min-width: 1024px) {
+            .section-padding {
+                padding-top: 7rem;
+                padding-bottom: 7rem;
+            }
+        }
+        
+        /* Styling for the low-opacity background images in feature/service cards */
+        .card-bg-image {
+            filter: grayscale(100%);
+            transition: all 0.5s;
+        }
+        .group:hover .card-bg-image {
+             filter: grayscale(0%);
+        }
+
+        /* Navbar transitions for the scroll effect */
+        .navbar {
+            transition: all 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Navbar Section (Bootstrap Component) -->
+    <!-- The classes py-3 and shadow-sm are the initial state, changed by JS on scroll -->
+    <nav class="navbar navbar-expand-lg sticky-top bg-white py-3 shadow-sm transition-all duration-300">
+        <div class="container mx-auto px-4 lg:px-8">
+            <a class="navbar-brand text-2xl font-extrabold text-dark-gray-text" href="#hero">
+                <!-- Logo Icon (Primary Indigo) -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 inline-block mr-1 align-text-top logo-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+                BizPro
+            </a>
+            
+            <button id="navToggle" class="navbar-toggler border-0 focus:shadow-none lg:hidden" type="button" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div id="navbarNav" class="w-full lg:w-auto flex flex-col lg:flex-row lg:items-center gap-4 hidden lg:flex">
+                <!-- All nav links point to sections and use smooth scroll -->
+                <ul class="navbar-nav mx-auto flex flex-col lg:flex-row gap-2 lg:gap-4 lg:items-center text-center lg:text-left mt-4 lg:mt-0">
+                    <!-- Ensure links are dark and easily readable/clickable -->
+                    <li class="nav-item">
+                        <a class="nav-link text-dark-gray-text hover:text-primary-indigo font-medium px-3 py-2 rounded-lg transition-colors duration-200" href="#hero">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark-gray-text hover:text-primary-indigo font-medium px-3 py-2 rounded-lg transition-colors duration-200" href="#features">Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark-gray-text hover:text-primary-indigo font-medium px-3 py-2 rounded-lg transition-colors duration-200" href="#about">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark-gray-text hover:text-primary-indigo font-medium px-3 py-2 rounded-lg transition-colors duration-200" href="#services">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark-gray-text hover:text-primary-indigo font-medium px-3 py-2 rounded-lg transition-colors duration-200" href="#testimonials">Testimonials</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark-gray-text hover:text-primary-indigo font-medium px-3 py-2 rounded-lg transition-colors duration-200" href="#pricing">Pricing</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark-gray-text hover:text-primary-indigo font-medium px-3 py-2 rounded-lg transition-colors duration-200" href="#contact">Contact Us</a>
+                    </li>
+                </ul>
+                
+                <div class="mt-3 lg:mt-0 text-center lg:text-left">
+                    <!-- CTA Button (Primary Indigo) -->
+                    <a href="#contact" class="btn btn-primary bg-primary-indigo hover:bg-violet-700 border-0 rounded-full px-6 py-2 shadow-smooth hover:shadow-smooth-lg transition-all duration-300 text-white font-semibold">
+                        Start Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        
+        <!-- 2. Hero Section -->
+        <section id="hero" class="section-padding bg-light-lavender overflow-hidden relative">
+            <div class="container mx-auto px-4 lg:px-8 relative z-10">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="text-center lg:text-left">
+                        <p class="text-accent-orange font-bold text-lg mb-3 tracking-widest uppercase">The Future of Digital Strategy</p>
+                        <h1 class="text-5xl lg:text-7xl font-extrabold leading-tight mb-6 text-dark-gray-text">
+                            Transform Your Business with <span class="text-primary-indigo">Innovative Solutions</span>.
+                        </h1>
+                        <p class="text-xl text-medium-gray-text mb-10 max-w-xl mx-auto lg:mx-0">
+                            Empowering your enterprise with data-driven insights and cutting-edge technology for unparalleled growth and efficiency.
+                        </p>
+                        <div class="flex flex-col sm:flex-row justify-center lg:justify-start space-y-4 sm:space-y-0 sm:space-x-4">
+                            <!-- Primary CTA (Primary Indigo) -->
+                            <a href="#pricing" class="btn btn-lg bg-primary-indigo hover:bg-violet-700 border-0 rounded-full px-8 py-3 text-white font-bold shadow-smooth hover:shadow-smooth-lg transition-all duration-300">
+                                Get Started Today
+                            </a>
+                            <!-- Secondary CTA (Primary Indigo Border) -->
+                            <a href="#services" class="btn btn-lg bg-white text-primary-indigo border-2 border-primary-indigo hover:bg-primary-indigo hover:text-white rounded-full px-8 py-3 font-semibold transition-all duration-300">
+                                See How It Works
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Hero Image (Digital Dashboard) -->
+             <!-- Hero Image (Modern Business Dashboard) -->
+                    <div class="relative mt-12 lg:mt-0">
+                        <!-- Using a professional business analytics dashboard image -->
+                        <img 
+                            src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1500&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" 
+                            onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1500&auto=format&fit=crop';" 
+                            alt="Modern Business Analytics Dashboard" 
+                            class="w-full h-auto rounded-xl shadow-smooth-lg transform hover:scale-[1.01] transition-transform duration-500 relative z-10 object-cover"
+                        >
+                        <!-- Decorative background element (Primary Indigo) -->
+                        <div class="absolute inset-0 bg-primary-indigo opacity-20 rounded-xl transform rotate-3 -translate-y-2 translate-x-2 z-0 hidden lg:block"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 3. Features Section (6 Cards) -->
+        <section id="features" class="section-padding relative">
+            <div class="container mx-auto px-4 lg:px-8">
+                <p class="text-primary-indigo font-semibold text-center mb-3 uppercase tracking-wider">Core Capabilities</p>
+                <h2 class="text-4xl lg:text-5xl font-extrabold text-center mb-4 text-dark-gray-text">Unmatched Features & Benefits</h2>
+                <p class="text-xl text-medium-gray-text text-center mb-16 max-w-3xl mx-auto">Discover the powerful features that set our platform apart for innovation, security, and efficiency.</p>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Feature Card 1: Advanced Analytics (Primary Indigo Icon/Image) -->
+                    <div class="bg-white p-8 rounded-xl shadow-smooth hover:shadow-smooth-lg transform hover:-translate-y-1 transition-all duration-300 border border-gray-100 group relative overflow-hidden">
+                        <!-- Real Image as low-opacity background -->
+                        <img 
+                            src="https://images.unsplash.com/photo-1551288258-29a5a40a232f?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" 
+                            onerror="this.onerror=null; this.src='https://placehold.co/400x250/F5F4FF/5A3E9F?text=Analytics';" 
+                            alt="Feature: Advanced Analytics" 
+                            class="absolute top-0 left-0 w-full h-full object-cover opacity-5 rounded-xl z-0 card-bg-image"
+                        >
+                        <div class="relative z-10">
+                            <div class="text-primary-indigo bg-light-lavender p-3 inline-block rounded-lg mb-4">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c1.657 0 3 .895 3 2s-1.343 2-3 2h-1v-4h1z" /><path stroke-linecap="round" stroke-linejoin="round" d="M4 12V3m16 9V3M4 17h16M4 21h16" /></svg>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3 text-dark-gray-text">Advanced Analytics</h3>
+                            <p class="text-medium-gray-text">Gain deep, real-time insights with our state-of-the-art reporting and visualization tools.</p>
+                        </div>
+                    </div>
+
+                    <!-- Feature Card 2: Ironclad Security (Accent Orange Icon/Image) -->
+                    <div class="bg-white p-8 rounded-xl shadow-smooth hover:shadow-smooth-lg transform hover:-translate-y-1 transition-all duration-300 border border-gray-100 group relative overflow-hidden">
+                        <!-- Real Image as low-opacity background -->
+                        <img 
+                            src="https://images.unsplash.com/photo-1571171637578-41bc2dd41cd2?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" 
+                            onerror="this.onerror=null; this.src='https://placehold.co/400x250/F5F4FF/FF7F50?text=Security';" 
+                            alt="Feature: Ironclad Security" 
+                            class="absolute top-0 left-0 w-full h-full object-cover opacity-5 rounded-xl z-0 card-bg-image"
+                        >
+                        <div class="relative z-10">
+                            <div class="text-accent-orange bg-light-lavender p-3 inline-block rounded-lg mb-4">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v3h8z" /></svg>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3 text-dark-gray-text">Ironclad Security</h3>
+                            <p class="text-medium-gray-text">Protect your data with the highest industry-standard encryption and comprehensive privacy controls.</p>
+                        </div>
+                    </div>
+
+                    <!-- Feature Card 3: Seamless Integration (Primary Indigo Icon/Image) -->
+                    <div class="bg-white p-8 rounded-xl shadow-smooth hover:shadow-smooth-lg transform hover:-translate-y-1 transition-all duration-300 border border-gray-100 group relative overflow-hidden">
+                         <!-- Real Image as low-opacity background -->
+                        <img 
+                            src="https://images.unsplash.com/photo-1522040825603-ba522a16d001?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" 
+                            onerror="this.onerror=null; this.src='https://placehold.co/400x250/F5F4FF/5A3E9F?text=Integration';" 
+                            alt="Feature: Seamless Integration" 
+                            class="absolute top-0 left-0 w-full h-full object-cover opacity-5 rounded-xl z-0 card-bg-image"
+                        >
+                        <div class="relative z-10">
+                            <div class="text-primary-indigo bg-light-lavender p-3 inline-block rounded-lg mb-4">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3 text-dark-gray-text">Seamless Integration</h3>
+                            <p class="text-medium-gray-text">Effortlessly connect with all your existing tools and workflows via our open, flexible API.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 4. About Section (Text + Image Layout) -->
+        <section id="about" class="section-padding bg-light-lavender relative">
+            <div class="container mx-auto px-4 lg:px-8">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <!-- About Image (Real Image) -->
+                    <div class="order-2 lg:order-1 relative">
+                        <!-- Using an Unsplash URL for a professional team collaboration look -->
+                        <img 
+                            src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?q=80&w=1500&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" 
+                            onerror="this.onerror=null; this.src='https://placehold.co/800x600/FF7F50/FFFFFF?text=Team+Success';" 
+                            alt="About Us Team Collaboration" 
+                            class="w-full h-auto rounded-xl shadow-smooth-lg object-cover"
+                        >
+                        <!-- Decorative background element in accent color -->
+                        <div class="absolute inset-0 bg-accent-orange opacity-20 rounded-xl transform -rotate-3 translate-y-2 -translate-x-2 z-0 hidden lg:block"></div>
+                    </div>
+
+                    <div class="order-1 lg:order-2">
+                        <p class="text-accent-orange font-semibold mb-3 uppercase tracking-wider">Our Commitment</p>
+                        <h2 class="text-4xl lg:text-5xl font-extrabold mb-4 text-dark-gray-text">Built on Partnership, Driven by Results.</h2>
+                        <p class="text-medium-gray-text mb-6 text-lg">
+                            BizPro is a collective of visionary strategists and expert engineers. Our philosophy centers on radical transparency, measurable performance, and fostering a long-term partnership with every client we serve.
+                        </p>
+                        <ul class="space-y-3 text-medium-gray-text">
+                            <!-- Checkmarks (Primary Indigo) -->
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-primary-indigo flex-shrink-0 mr-2 mt-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                                <span class="font-semibold text-dark-gray-text">Dedicated Success Managers</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-primary-indigo flex-shrink-0 mr-2 mt-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                                <span class="font-semibold text-dark-gray-text">100% Data Ownership & Privacy</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-primary-indigo flex-shrink-0 mr-2 mt-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                                <span class="font-semibold text-dark-gray-text">Agile Development Cycles</span>
+                            </li>
+                        </ul>
+                        <a href="#contact" class="mt-8 inline-block btn bg-primary-indigo hover:bg-violet-700 border-0 rounded-full text-white font-semibold shadow-smooth px-6 py-2 transition-all duration-300">
+                            Meet Our Team &rarr;
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Services Section (Cards/Grid Layout) -->
+        <section id="services" class="section-padding relative">
+            <div class="container mx-auto px-4 lg:px-8">
+                <p class="text-primary-indigo font-semibold text-center mb-3 uppercase tracking-wider">What We Offer</p>
+                <h2 class="text-4xl lg:text-5xl font-extrabold text-center mb-4 text-dark-gray-text">High-Impact Services</h2>
+                <p class="text-xl text-medium-gray-text text-center mb-16 max-w-3xl mx-auto">From concept to launch, we provide end-to-end digital solutions that drive measurable business outcomes.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Service Card 1: Digital Strategy (Accent Orange Border/Icon/Image) -->
+                    <div class="bg-white p-8 rounded-xl shadow-smooth border-t-4 border-accent-orange hover:shadow-smooth-lg transform hover:scale-[1.01] transition-all duration-500 group relative overflow-hidden">
+                        <!-- Real Image as low-opacity background -->
+                        <img 
+                            src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" 
+                            onerror="this.onerror=null; this.src='https://placehold.co/400x250/F5F4FF/FF7F50?text=Strategy';" 
+                            alt="Service: Digital Strategy" 
+                            class="absolute top-0 left-0 w-full h-full object-cover opacity-5 rounded-xl z-0 card-bg-image"
+                        >
+                        <div class="relative z-10">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-accent-orange mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1v-3" /><path stroke-linecap="round" stroke-linejoin="round" d="M12 11V6a2 2 0 00-2-2H4a2 2 0 00-2 2v6a2 2 0 002 2h8a2 2 0 002-2v-2z" /></svg>
+                            <h3 class="text-2xl font-bold mb-3 text-dark-gray-text group-hover:text-accent-orange transition-colors duration-300">Digital Strategy</h3>
+                            <p class="text-medium-gray-text">Developing a cohesive, future-proof digital roadmap for market dominance.</p>
+                        </div>
+                    </div>
+
+                    <!-- Service Card 2: Web & App Development (Accent Orange Border/Icon/Image) -->
+                    <div class="bg-white p-8 rounded-xl shadow-smooth border-t-4 border-accent-orange hover:shadow-smooth-lg transform hover:scale-[1.01] transition-all duration-500 group relative overflow-hidden">
+                        <!-- Real Image as low-opacity background -->
+                        <img 
+                            src="https://images.unsplash.com/photo-1523474253046-8cd2748b5abf?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" 
+                            onerror="this.onerror=null; this.src='https://placehold.co/400x250/F5F4FF/FF7F50?text=Development';" 
+                            alt="Service: Web Development" 
+                            class="absolute top-0 left-0 w-full h-full object-cover opacity-5 rounded-xl z-0 card-bg-image"
+                        >
+                        <div class="relative z-10">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-accent-orange mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>
+                            <h3 class="text-2xl font-bold mb-3 text-dark-gray-text group-hover:text-accent-orange transition-colors duration-300">Web & App Development</h3>
+                            <p class="text-medium-gray-text">Building high-performance, scalable web platforms and mobile applications.</p>
+                        </div>
+                    </div>
+
+                    <!-- Service Card 3: Cloud & DevOps (Accent Orange Border/Icon/Image) -->
+                    <div class="bg-white p-8 rounded-xl shadow-smooth border-t-4 border-accent-orange hover:shadow-smooth-lg transform hover:scale-[1.01] transition-all duration-500 group relative overflow-hidden">
+                        <!-- Real Image as low-opacity background -->
+                        <img 
+                            src="https://images.unsplash.com/photo-1518977676601-d770ee388a17?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" 
+                            onerror="this.onerror=null; this.src='https://placehold.co/400x250/F5F4FF/FF7F50?text=Cloud+Server';" 
+                            alt="Service: Cloud & DevOps" 
+                            class="absolute top-0 left-0 w-full h-full object-cover opacity-5 rounded-xl z-0 card-bg-image"
+                        >
+                        <div class="relative z-10">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-accent-orange mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14 10l-2 1m0 0l-2-1m2 1v5m-8 6h16a2 2 0 002-2V8a2 2 0 00-2-2H6a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                            <h3 class="text-2xl font-bold mb-3 text-dark-gray-text group-hover:text-accent-orange transition-colors duration-300">Cloud & DevOps</h3>
+                            <p class="text-medium-gray-text">Implementing efficient, secure, and automated cloud infrastructure and pipelines.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Testimonials Section (Cards) -->
+        <section id="testimonials" class="section-padding bg-light-lavender relative">
+            <div class="container mx-auto px-4 lg:px-8">
+                <p class="text-primary-indigo font-semibold text-center mb-3 uppercase tracking-wider">Client Stories</p>
+                <h2 class="text-4xl lg:text-5xl font-extrabold text-center mb-4 text-dark-gray-text">Trusted by Industry Leaders</h2>
+                <p class="text-xl text-medium-gray-text text-center mb-16 max-w-3xl mx-auto">Hear directly from the partners who have experienced significant growth working with BizPro.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    
+                    <!-- Testimonial 1 (Primary Indigo Border/Text/Image) -->
+                    <div class="bg-white p-8 rounded-xl shadow-smooth border border-gray-100 transform hover:shadow-smooth-lg transition-shadow duration-300 relative overflow-hidden">
+                        <!-- Reusing Analytics image for abstract background -->
+                        <img 
+                            src="https://images.unsplash.com/photo-1551288258-29a5a40a232f?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" 
+                            onerror="this.onerror=null; this.src='https://placehold.co/400x250/F5F4FF/5A3E9F?text=Quote';" 
+                            alt="Testimonial Background" 
+                            class="absolute top-0 left-0 w-full h-full object-cover opacity-5 rounded-xl z-0 card-bg-image"
+                        >
+                        <div class="relative z-10">
+                            <p class="text-2xl font-extrabold text-primary-indigo mb-4">“</p>
+                            <p class="text-lg italic text-medium-gray-text mb-6">"Their strategic guidance led to a 40% increase in our conversion rate within three months. Exceptional work!"</p>
+                            <div class="flex items-center">
+                                <!-- Placeholder Avatar -->
+                                <img src="https://placehold.co/60x60/5A3E9F/FFFFFF?text=A+W" alt="Customer Image" class="w-12 h-12 rounded-full mr-4 object-cover border-2 border-primary-indigo">
+                                <div>
+                                    <p class="font-bold text-dark-gray-text">Amanda Wells</p>
+                                    <p class="text-sm text-medium-gray-text">Chief Marketing Officer, Digitalize Inc.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 2 (Accent Orange Border/Text/Image) -->
+                    <div class="bg-white p-8 rounded-xl shadow-smooth border border-gray-100 transform hover:shadow-smooth-lg transition-shadow duration-300 relative overflow-hidden">
+                        <!-- Reusing Security image for abstract background -->
+                         <img 
+                            src="https://images.unsplash.com/photo-1571171637578-41bc2dd41cd2?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" 
+                            onerror="this.onerror=null; this.src='https://placehold.co/400x250/F5F4FF/FF7F50?text=Quote';" 
+                            alt="Testimonial Background" 
+                            class="absolute top-0 left-0 w-full h-full object-cover opacity-5 rounded-xl z-0 card-bg-image"
+                        >
+                        <div class="relative z-10">
+                            <p class="text-2xl font-extrabold text-primary-indigo mb-4">“</p>
+                            <p class="text-lg italic text-medium-gray-text mb-6">"BizPro delivered an outstanding platform ahead of schedule. Their team's technical depth is truly impressive."</p>
+                            <div class="flex items-center">
+                                <!-- Placeholder Avatar -->
+                                <img src="https://placehold.co/60x60/FF7F50/FFFFFF?text=J+D" alt="Customer Image" class="w-12 h-12 rounded-full mr-4 object-cover border-2 border-accent-orange">
+                                <div>
+                                    <p class="font-bold text-dark-gray-text">Jonathan Davis</p>
+                                    <p class="text-sm text-medium-gray-text">CTO, Global Tech Systems</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 3 (Primary Indigo Border/Text/Image) -->
+                    <div class="bg-white p-8 rounded-xl shadow-smooth border border-gray-100 transform hover:shadow-smooth-lg transition-shadow duration-300 relative overflow-hidden">
+                        <!-- Reusing Integration image for abstract background -->
+                        <img 
+                            src="https://images.unsplash.com/photo-1522040825603-ba522a16d001?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" 
+                            onerror="this.onerror=null; this.src='https://placehold.co/400x250/F5F4FF/5A3E9F?text=Quote';" 
+                            alt="Testimonial Background" 
+                            class="absolute top-0 left-0 w-full h-full object-cover opacity-5 rounded-xl z-0 card-bg-image"
+                        >
+                        <div class="relative z-10">
+                            <p class="text-2xl font-extrabold text-primary-indigo mb-4">“</p>
+                            <p class="text-lg italic text-medium-gray-text mb-6">"The personalized support was excellent. They truly understood our unique challenges and provided tailored solutions."</p>
+                            <div class="flex items-center">
+                                <!-- Placeholder Avatar -->
+                                <img src="https://placehold.co/60x60/5A3E9F/FFFFFF?text=S+K" alt="Customer Image" class="w-12 h-12 rounded-full mr-4 object-cover border-2 border-primary-indigo">
+                                <div>
+                                    <p class="font-bold text-dark-gray-text">Sarah Khan</p>
+                                    <p class="text-sm text-medium-gray-text">Founder, Innovate Labs</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Pricing Section (3 Plans) -->
+        <section id="pricing" class="section-padding relative">
+            <div class="container mx-auto px-4 lg:px-8">
+                <p class="text-accent-orange font-semibold text-center mb-3 uppercase tracking-wider">Flexible Plans</p>
+                <h2 class="text-4xl lg:text-5xl font-extrabold text-center mb-4 text-dark-gray-text">Affordable for Every Scale</h2>
+                <p class="text-xl text-medium-gray-text text-center mb-16 max-w-3xl mx-auto">Choose the perfect plan tailored to your business size and growth objectives.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    
+                    <!-- Plan 1: Starter (Accent Orange CTA) -->
+                    <div class="bg-white p-8 rounded-xl shadow-smooth hover:shadow-smooth-lg transform hover:-translate-y-2 transition-all duration-300 border border-gray-100 text-center relative overflow-hidden">
+                        <!-- Reusing Analytics image for abstract background -->
+                        <img 
+                            src="https://images.unsplash.com/photo-1551288258-29a5a40a232f?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" 
+                            onerror="this.onerror=null; this.src='https://placehold.co/400x250/F5F4FF/5A3E9F?text=Starter+Plan';" 
+                            alt="Pricing Plan Starter" 
+                            class="absolute top-0 left-0 w-full h-full object-cover opacity-5 rounded-xl z-0 card-bg-image"
+                        >
+                        <div class="relative z-10">
+                            <h3 class="text-2xl font-bold mb-3 text-dark-gray-text">Starter</h3>
+                            <p class="text-medium-gray-text mb-6">Ideal for small teams and initial projects.</p>
+                            <p class="text-6xl font-extrabold text-dark-gray-text mb-2">
+                                $29<span class="text-xl font-medium text-medium-gray-text">/mo</span>
+                            </p>
+                            <p class="text-sm text-medium-gray-text mb-8">Billed Annually</p>
+                            <ul class="text-medium-gray-text space-y-3 text-left mx-auto max-w-xs mb-8">
+                                <li class="flex items-center"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-primary-indigo mr-2 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>5 Projects Included</li>
+                                <li class="flex items-center"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-primary-indigo mr-2 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>Basic Reporting</li>
+                                <li class="flex items-center"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-primary-indigo mr-2 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>Email Support</li>
+                            </ul>
+                            <a href="#contact" class="btn btn-lg bg-accent-orange hover:bg-orange-500 border-0 rounded-full px-8 py-3 text-white font-semibold transition-all duration-300">
+                                Select Starter
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Plan 2: Pro (Featured - Primary Indigo) -->
+                    <div class="bg-primary-indigo p-8 rounded-xl shadow-smooth-lg transform scale-105 hover:scale-[1.07] transition-all duration-500 border-4 border-accent-orange text-center text-white relative overflow-hidden">
+                        <!-- Reusing Security image for abstract background -->
+                        <img 
+                            src="https://images.unsplash.com/photo-1571171637578-41bc2dd41cd2?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" 
+                            onerror="this.onerror=null; this.src='https://placehold.co/400x250/7A5EBD/FFFFFF?text=Pro+Plan';" 
+                            alt="Pricing Plan Pro" 
+                            class="absolute top-0 left-0 w-full h-full object-cover opacity-5 rounded-xl z-0 card-bg-image"
+                        >
+                        <div class="relative z-10">
+                            <span class="inline-block bg-accent-orange text-white text-xs font-bold px-4 py-1 rounded-full mb-3 uppercase tracking-wider">Most Popular</span>
+                            <h3 class="text-2xl font-bold mb-3">Professional</h3>
+                            <p class="opacity-90 mb-6">Designed for growing businesses and agencies.</p>
+                            <p class="text-6xl font-extrabold mb-2">
+                                $79<span class="text-xl font-medium opacity-80">/mo</span>
+                            </p>
+                            <p class="text-sm opacity-80 mb-8">Billed Annually</p>
+                            <ul class="space-y-3 text-left mx-auto max-w-xs mb-8">
+                                <li class="flex items-center"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-accent-orange mr-2 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>Unlimited Projects</li>
+                                <li class="flex items-center"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-accent-orange mr-2 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>Advanced Analytics</li>
+                                <li class="flex items-center"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-accent-orange mr-2 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>24/7 Priority Support</li>
+                            </ul>
+                            <a href="#contact" class="btn btn-lg bg-white text-primary-indigo hover:bg-gray-100 border-0 rounded-full px-8 py-3 font-bold transition-all duration-300">
+                                Upgrade to Pro
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Plan 3: Enterprise (Primary Indigo CTA) -->
+                    <div class="bg-white p-8 rounded-xl shadow-smooth hover:shadow-smooth-lg transform hover:-translate-y-2 transition-all duration-300 border border-gray-100 text-center relative overflow-hidden">
+                        <!-- Reusing Integration image for abstract background -->
+                        <img 
+                            src="https://images.unsplash.com/photo-1522040825603-ba522a16d001?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" 
+                            onerror="this.onerror=null; this.src='https://placehold.co/400x250/F5F4FF/5A3E9F?text=Enterprise+Plan';" 
+                            alt="Pricing Plan Enterprise" 
+                            class="absolute top-0 left-0 w-full h-full object-cover opacity-5 rounded-xl z-0 card-bg-image"
+                        >
+                        <div class="relative z-10">
+                            <h3 class="text-2xl font-bold mb-3 text-dark-gray-text">Enterprise</h3>
+                            <p class="text-medium-gray-text mb-6">Custom solutions for large corporations.</p>
+                            <p class="text-6xl font-extrabold text-dark-gray-text mb-2">
+                                Custom
+                            </p>
+                            <p class="text-sm text-medium-gray-text mb-8">Contact Sales</p>
+                            <ul class="text-medium-gray-text space-y-3 text-left mx-auto max-w-xs mb-8">
+                                <li class="flex items-center"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-primary-indigo mr-2 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>Dedicated Servers</li>
+                                <li class="flex items-center"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-primary-indigo mr-2 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>On-Premise Deployment</li>
+                                <li class="flex items-center"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-primary-indigo mr-2 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>Custom Feature Development</li>
+                            </ul>
+                            <a href="#contact" class="btn btn-lg bg-primary-indigo hover:bg-violet-700 border-0 rounded-full px-8 py-3 text-white font-semibold transition-all duration-300">
+                                Contact Sales
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Contact Section (Form) -->
+        <section id="contact" class="section-padding relative">
+            <div class="container mx-auto px-4 lg:px-8">
+                <p class="text-primary-indigo font-semibold text-center mb-3 uppercase tracking-wider">Get in Touch</p>
+                <h2 class="text-4xl lg:text-5xl font-extrabold text-center mb-4 text-dark-gray-text">Ready to Start Your Project?</h2>
+                <p class="text-xl text-medium-gray-text text-center mb-16 max-w-3xl mx-auto">Fill out the form below or reach out directly to schedule a free consultation.</p>
+                
+                <div class="grid lg:grid-cols-2 gap-12 items-start">
+                    
+                    <!-- Contact Information & Image (Real Image) -->
+                    <div class="p-8 rounded-xl bg-light-lavender shadow-smooth lg:sticky lg:top-24">
+                        <!-- Using an Unsplash URL for a professional contact/work image -->
+                        <img 
+                            src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" 
+                            onerror="this.onerror=null; this.src='https://placehold.co/800x600/FF7F50/FFFFFF?text=Contact+Us';" 
+                            alt="Contact Illustration" 
+                            class="w-full h-auto rounded-xl mb-6 object-cover"
+                        >
+                        <h4 class="text-2xl font-bold mb-3 text-dark-gray-text">Contact Information</h4>
+                        <p class="text-medium-gray-text mb-4">We're here to answer all your questions and help you get started on your path to success.</p>
+                        <div class="space-y-3">
+                            <div class="flex items-center text-medium-gray-text">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-primary-indigo mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                                <span>hello@bizpro.com</span>
+                            </div>
+                            <div class="flex items-center text-medium-gray-text">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-primary-indigo mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.717 21 3 14.283 3 6V5z" /></svg>
+                                <span>+1 (555) 123-4567</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <div class="bg-white p-8 rounded-xl shadow-smooth-lg border border-gray-100">
+                        <form onsubmit="event.preventDefault(); document.getElementById('formMessage').classList.remove('hidden'); this.reset();">
+                            <div class="mb-4">
+                                <label for="contactName" class="form-label font-semibold text-dark-gray-text">Full Name</label>
+                                <!-- Form control focus is styled in <style> block using primary-indigo color -->
+                                <input type="text" class="form-control rounded-lg p-3 border-gray-300 focus:ring-primary-indigo focus:border-primary-indigo" id="contactName" required placeholder="Your Name">
+                            </div>
+                            <div class="mb-4">
+                                <label for="contactEmail" class="form-label font-semibold text-dark-gray-text">Email Address</label>
+                                <input type="email" class="form-control rounded-lg p-3 border-gray-300 focus:ring-primary-indigo focus:border-primary-indigo" id="contactEmail" required placeholder="name@company.com">
+                            </div>
+                            <div class="mb-4">
+                                <label for="contactMessage" class="form-label font-semibold text-dark-gray-text">Message</label>
+                                <textarea class="form-control rounded-lg p-3 border-gray-300 focus:ring-primary-indigo focus:border-primary-indigo" id="contactMessage" rows="5" required placeholder="Tell us about your project or question..."></textarea>
+                            </div>
+                            <div id="formMessage" class="hidden bg-primary-indigo text-white p-3 rounded-lg text-center mb-4">
+                                Thank you for your message! We will get back to you shortly.
+                            </div>
+                            <!-- Submit Button (Primary Indigo) -->
+                            <button type="submit" class="w-full btn btn-lg bg-primary-indigo hover:bg-violet-700 border-0 rounded-full px-8 py-3 text-white font-bold shadow-smooth transition-all duration-300">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 9. Footer Section -->
+    <footer class="bg-dark-gray-text py-16 mt-10">
+        <div class="container mx-auto px-4 lg:px-8 text-white">
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 border-b border-gray-700 pb-10 mb-10">
+                
+                <!-- Company Info -->
+                <div class="col-span-2 lg:col-span-2">
+                    <a class="navbar-brand text-3xl font-extrabold text-white" href="#hero">
+                        <!-- Logo Icon (Primary Indigo) -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 inline-block mr-1 align-text-top text-primary-indigo" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                        BizPro
+                    </a>
+                    <p class="text-gray-400 mt-4 max-w-sm text-sm">Empowering the next generation of businesses with smart, scalable digital solutions.</p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h5 class="font-bold text-lg mb-4 text-primary-indigo">Quick Links</h5>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#about" class="hover:text-white transition-colors duration-200">About Us</a></li>
+                        <li><a href="#services" class="hover:text-white transition-colors duration-200">Our Services</a></li>
+                        <li><a href="#features" class="hover:text-white transition-colors duration-200">Features</a></li>
+                        <li><a href="#pricing" class="hover:text-white transition-colors duration-200">Pricing</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div>
+                    <h5 class="font-bold text-lg mb-4 text-primary-indigo">Support</h5>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors duration-200">Help Center</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors duration-200">FAQs</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors duration-200">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors duration-200">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <!-- Follow Us -->
+                <div>
+                    <h5 class="font-bold text-lg mb-4 text-primary-indigo">Follow Us</h5>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-primary-indigo transition-colors duration-200">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm3 8h-2V7h-3v3H8v3h2v4h3v-4h2l1-3h-3z"/></svg>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-primary-indigo transition-colors duration-200">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 00-2 2v14a2 2 0 002 2h2v-2h-2V5h2V3h-2zM3 3h2v18H3V3zm7 0h2v18h-2V3z"/></svg>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-primary-indigo transition-colors duration-200">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M22.46 6.55a.5.5 0 00-.51-.11l-3.23.95a1 1 0 01-1-.02l-1.37-.82c-1.3-.77-2.61-1.15-3.92-1.15H11a5 5 0 00-5 5v2a5 5 0 005 5h2.23c1.31 0 2.62-.38 3.92-1.15l1.37-.82a1 1 0 011-.02l3.23.95a.5.5 0 00.51-.11L22.46 6.55zM11 11.5a1 1 0 01-1-1v-1a1 1 0 011-1h1a1 1 0 011 1v1a1 1 0 01-1 1h-1z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center text-gray-500 text-sm">
+                &copy; 2025 BizPro. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Internal JavaScript for Scroll Effect -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navbar = document.querySelector('.navbar');
+            const navToggle = document.getElementById('navToggle');
+            const navbarNav = document.getElementById('navbarNav');
+            const scrollThreshold = 50; // Distance to scroll before shrinking
+
+            function toggleNavbarClass() {
+                if (window.scrollY > scrollThreshold) {
+                    // Shrink Navbar and use a deeper shadow
+                    navbar.classList.add('py-2', 'shadow-lg');
+                    navbar.classList.remove('py-3', 'shadow-sm');
+                } else {
+                    // Default Navbar size and shadow
+                    navbar.classList.remove('py-2', 'shadow-lg');
+                    navbar.classList.add('py-3', 'shadow-sm');
+                }
+            }
+
+            // Listen for scroll events
+            window.addEventListener('scroll', toggleNavbarClass);
+            
+            // Run once on load to handle refreshed pages that aren't at the top
+            toggleNavbarClass(); 
+
+            function handleNavLayout() {
+                if (!navbarNav) return;
+                if (window.innerWidth >= 1024) {
+                    navbarNav.classList.remove('hidden');
+                    navToggle?.setAttribute('aria-expanded', 'true');
+                } else {
+                    navbarNav.classList.add('hidden');
+                    navToggle?.setAttribute('aria-expanded', 'false');
+                }
+            }
+
+            if (navToggle && navbarNav) {
+                navToggle.addEventListener('click', () => {
+                    navbarNav.classList.toggle('hidden');
+                    const expanded = !navbarNav.classList.contains('hidden');
+                    navToggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+                });
+
+                window.addEventListener('resize', handleNavLayout);
+                handleNavLayout();
+            }
+        });
+    </script>
+</body>
+</html>
